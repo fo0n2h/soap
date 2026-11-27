@@ -2,8 +2,8 @@ var section1 = [
   {
     "isQuestion": false,
     "id":"q9",
-    "title": "Scenario one",
-    "paragraph":["In this first scenario, we'll look at security threats which occur through organizational communications channels. A very common example of this that you've no doubt already experienced, is that of the suspicious email. Staff may already be aware of some 'red flags' from their personal experience of spam emails, but scammers are becoming more sophisticated all the time and attacks can be especially persuasive in instances where they have been directly targeting civil society organizations.", "An example of this is fake Google notifications sent with a request to 'review' some account detail by logging in using the provided link - at which point the login details are stolen by the attackers. Other risks can come from unexpected attachments containing malware or urgent requests for sensitive information from attackers impersonating one of the recipients trusted contacts.","Although we're talking about email here, this section will also look at other methods as really any communications channel can be vulnerable and should be considered when building your security policy."]
+    "title": "Communications security",
+    "paragraph":["These questions cover how staff protect their emails, browsing and other communication channels."]
   },
   {
     "isQuestion": true,

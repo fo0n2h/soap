@@ -17,7 +17,7 @@ templates.homeSection = function(data){
     <div class="homeSectionOverview"><p>`+text.subhead+`</p>`
     +list+
     `<details>
-    <summary title="Click or press Space (while focused) to view more information">More</summary>
+    <summary title="`+uiText().questionsInterface.infoTooltip+`">`+uiText().questionsInterface.infoLabel+`</summary>
       <p>`+moreText+`</p>
     </details>
     </div>

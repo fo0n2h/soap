@@ -6,7 +6,7 @@ function copyUrl(){
       copyText.select();
       document.execCommand('copy');
     } else {
-      window.alert("Sorry, SOAP can\'t access your clipboard right now.");
+      window.alert(uiText().questionsInterface.alert);
     }
   } catch (error){
     console.log(error);

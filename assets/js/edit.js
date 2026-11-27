@@ -265,7 +265,8 @@ function toggleEditMode(){
   // toggle the editing class on button and page
   editBtn.classList.toggle('editMode');
   // toggle edit button inner text
-  editBtn.innerText = editBtn.innerText == "EDIT" ? "DONE" : "EDIT";
+  var nav = uiText().index.nav;
+  editBtn.innerText = editBtn.classList.contains('editMode') ? nav.doneLabel : nav.editLabel;
 
   // if the buttons are disabled, enable them, otherwise disable them
   document.getElementById('previewPolicy').disabled === true ? document.getElementById('previewPolicy').disabled = false : document.getElementById('previewPolicy').disabled = true;

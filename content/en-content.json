@@ -8,7 +8,7 @@
                 "steps":[
                   {
                     "title":"Plan",
-                    "text":"The first set of questions is all about understanding your organization's unique context.  The following five sections present common security incidents and then ask questions that explore preventative tactics and inform your policy's content. Each section ends with an opportunity for you to specify any incident response actions you would wish staff to take in the given scenario."
+                    "text":"The first set of questions is all about understanding your organization's unique context. The following six sections each cover one area of security - communications, accounts, devices, travel, environment and network - and ask questions that inform your policy's content. Each section ends with an opportunity for you to specify any incident response actions you would wish staff to take."
                   },
                   {
                     "title":"Build",
@@ -619,8 +619,8 @@
               {
                 "isQuestion": false,
                 "id":"q9",
-                "title": "Scenario one",
-                "paragraph":["In this first scenario, we'll look at security threats which occur through organizational communications channels. A very common example of this that you've no doubt already experienced, is that of the suspicious email. Staff may already be aware of some 'red flags' from their personal experience of spam emails, but scammers are becoming more sophisticated all the time and attacks can be especially persuasive in instances where they have been directly targeting civil society organizations.", "An example of this is fake Google notifications sent with a request to 'review' some account detail by logging in using the provided link - at which point the login details are stolen by the attackers. Other risks can come from unexpected attachments containing malware or urgent requests for sensitive information from attackers impersonating one of the recipients trusted contacts.","Although we're talking about email here, this section will also look at other methods as really any communications channel can be vulnerable and should be considered when building your security policy."]
+                "title": "Communications security",
+                "paragraph":["These questions cover how staff protect their emails, browsing and other communication channels."]
               },
               {
                 "isQuestion": true,
@@ -941,8 +941,8 @@
               {
                 "isQuestion": false,
                 "id":"q14",
-                "title": "Scenario two",
-                "paragraph":["Now consider the situation if the same staff member clicks the link in that suspicious email and the attacker steals their work account login details. We rely on many online services in the course of our work, and as a result the accounts we inhabit get filled with sensitive information that can be accessed, deleted, manipulated and shared by an attacker.", "In this case, red flags of a hacked account can include unrecognised activity, strange login times and being 'locked out' of the account. Once inside, an attacker may steal login details for other accounts, leak sensitive information or impersonate the staff member to damage the organization.", "In most cases, changing passwords and implementing two-factor authentication is enough to stop the attacker. But if the situation escalates, it can take time to persuade the platform to hand you back control of the account so acting quickly to protect accounts is key. Setting rules for where and how to share, store and discuss information can also help to reduce the impact of an intrusion by limiting what each account can provide access to."]
+                "title": "Accounts security",
+                "paragraph":["These questions cover how staff protect their work accounts with passwords and multi-factor authentication."]
               },
               {
                 "isQuestion": true,
@@ -1370,8 +1370,8 @@
               {
                 "isQuestion": false,
                 "id":"q21",
-                "title": "Scenario three",
-                "paragraph":["A staff member was arrested while attending a protest and their phone was confiscated by the police. While the phone is out of your colleague's sight, data from the phone, SIM and SD card could all be copied and searched. This means that contacts on the SIM card, photos on the SD card and any logged in apps on the phone may have been accessed and could be potentially used to justify warrants for escalated surveillance in the future.", "Replacing the SIM, phone and SD card, rotating credentials and watching for suspicious activity can be time-consuming remedies to the situation, and so defining how to secure devices is an important and useful tool against such incidents.", "A lost or compromised device can be remotely wiped with a device management tool, and backup maintenance can ensure it's easy to get back up and running with a new or reset device. This section will also cover the prevention of unauthorised device and backup access."]
+                "title": "Device security",
+                "paragraph":["These questions cover how staff protect their devices and how your organization backs up its data."]
               },
               {
                 "isQuestion": true,
@@ -1769,8 +1769,8 @@
               {
                 "isQuestion": false,
                 "id":"q28",
-                "title": "Scenario four",
-                "paragraph":["Travelling to conferences and other work-related events may involve crossing a border or two, which can be a headache for security-conscious folks as the security process requires your devices to be out of your sight, at least for a few minutes. If you're detained for extra screening that can turn into an extended period of time, during which your devices may be accessed without your knowledge - you could then be stuck with a potentially compromised device while far from home.", "Going to the border with your devices encrypted (if possible), locked and holding little to no sensitive data is the safest approach. In addition, having a travel plan and a 'buddy' to check in with can make it easier to deal with an emergency and trigger an escalation back at the office.", "It's important to remind staff to know their rights when crossing borders, especially as laptop stickers, authentication keys and an unusually empty device are all elements that can make them look suspicious. Staff should also remember to stay calm and polite during border interactions as lying, rudeness and physical interference with an agent's search will not help the situation."]
+                "title": "Travel security",
+                "paragraph":["These questions cover how staff protect their devices and connections when travelling for work."]
               },
               {
                 "isQuestion": true,
@@ -2247,8 +2247,8 @@
               {
                 "isQuestion": false,
                 "id":"q35",
-                "title": "Scenario five",
-                "paragraph":["Staff arrive at the office one morning to find that there’s been a break in and several laptops have been stolen from their desks. Although all were set up with password protection, some were running on out-of-date software with unpatched security holes, which the thieves then exploited to bypass the log in screen and gain access to the file systems.", "While cyber attacks pose a big threat, organizations should also consider how they can protect against offline incidents. A break-in at the office can deal a devastating blow to an organization as the theft of confidential documents and data-rich computers can lead to the exposure of personal information, loss of equipment and destruction of locally-stored files.", "Security needs can differ for home offices and coworking spaces but the overall goal of restricting access is the same, and most measures can be altered to suit the specific environment. Although some environmental security measures will be required by insurance anyway, there are additional habits staff can practice to help keep the office secure. In addition to physical security, this section will also cover WiFi and visitor protocols."]
+                "title": "Environmental security",
+                "paragraph":["These questions cover the physical security of your office and of staff members' home working spaces."]
               },
               {
                 "isQuestion": true,
@@ -2744,8 +2744,8 @@
               {
                 "isQuestion": false,
                 "id":"q43",
-                "title": "Scenario six",
-                "paragraph":["Your organization receives a stern letter from your internet service provider explaining that illegal downloading violates their terms of service and warning of consequences for continued violation. It soon emerges that the organization’s WiFi network is reachable in the cafe below the office, and an opponent to your work has been sitting in there using your network to torrent films.", "Intrusions involving the network can range in their spread and impact, and there are several ways you can limit both, whether at browser, device or network level. Browser-based intrusions can involve websites themselves, but they can also expose confidential browsing information to any attacker who gains control of the computer.", "This section will also cover preparedness for viruses, suspicious network activity, and other aspects of device and network level attacks."]
+                "title": "Network security",
+                "paragraph":["These questions cover how your organization protects its office network and staff devices from network-based attacks."]
               },
               {
                 "isQuestion": true,
@@ -3069,7 +3069,7 @@
                     "answerText":"Firewall",
                     "storeAs":"",
                     "excludes":[],
-                    "policyEntry":"A firewall will be set up on your device to manage the incoming and outgoing connections and prevent malicious data from being transferred. If you find that this interferes with your ability to carry out work activities then you should inform [contactname].",
+                    "policyEntry":"A firewall will be set up on your device to manage the incoming and outgoing connections and prevent malicious data from being transferred. If you find that this interferes with your ability to carry out work activities then you should inform [security-contact-name].",
                     "routineEntry":"",
                     "appendixEntry":[
                       {
@@ -3201,7 +3201,8 @@
                   "researchTitle": "Open the PDF research report Securing Civil Society (in English)",
                   "researchLabel": "Research",
                   "feedbackTitle": "Click to send feedback on SOAP by survey, email or GitHub issue",
-                  "feedbackLabel": "Feedback"
+                  "feedbackLabel": "Feedback",
+                  "langTitle": "Version française"
               },
               "pageError": {
                   "errorTitle": "Looks like you've got Javascript disabled",
@@ -3267,7 +3268,7 @@
                 "content":["SOAP asks questions about your organizational security practices.","Your answers help SOAP to build a policy","Your policy is presented to you at the end of the process"]
               }
             ],
-            "more":["You can preview your policy at any point, and each question is accompanied by information to help you fully understand, research, and implement the associated practices. SOAP’s unique process focuses on key areas commonly included in policies, like devices or travel security.","Each section is preceded by a hypothetical—but common—security incident to help orient the questions within the context of a realistic threat."],
+            "more":["You can preview your policy at any point, and each question is accompanied by information to help you fully understand, research, and implement the associated practices. SOAP’s unique process focuses on key areas commonly included in policies, like devices or travel security.","Each section opens with a short title and sentence introducing the area of security its questions cover."],
             "links":[]
           }
         ],
@@ -3351,7 +3352,9 @@
               "docCategories": ["Device Security", "Communications Security", "Accounts Security", "Travel Security", "Environmental Security", "Network Security", "What to do if..."],
               "appendixHeading": "Appendix",
               "appendexCategories": ["General Advice", "Review Checklist", "Implementation Tips", "Useful Links", "Everyday practices"],
-              "disclaimer": "Please note: it is recommended that this policy undergoes a legal review prior to being implemented in your organization. \n\nBuilt with SOAP v.[[SOAP-version]]"
+              "disclaimer": "Please note: it is recommended that this policy undergoes a legal review prior to being implemented in your organization. \n\nBuilt with SOAP v.[[SOAP-version]]",
+              "legalNote": "Please note: it is recommended that this policy undergoes a legal review prior to being implemented in your organization.",
+              "builtWith": "Built with SOAP v."
           },
           "questionsInterface": {
               "alert": "Sorry, SOAP can't access your clipboard right now.",
@@ -3374,7 +3377,7 @@
               "packageAppendix": "Appendix (inc. tips, links and Everyday Practices document)",
               "areaTitle": ["device", "communications", "accounts", "travel", "environmental", "network"],
               "concatenateList": "and",
-              "endList": "security)",
+              "endList": " security)",
               "infoLabel": "More",
               "infoTooltip": "Click or press Space (while focused) to view more information",
               "infoLink": "Research [[suggested-search-term]] on DuckDuckGo",

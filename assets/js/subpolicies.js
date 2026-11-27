@@ -13,7 +13,8 @@ function buildSubPolicies(data){
       layout += e === 0 ? `<input type="radio" checked="true" id="`+data.id+`-0`+e+`-answer" name="`+data.id+`-el">` : `<input type="radio" id="`+data.id+`-0`+e+`-answer" name="`+data.id+`-el">`;
       layout += `<label for="`+data.id+`-0`+e+`-answer" contenteditable="true" class="btn-edit">`+data.teams[e].name+`</label></div>`;
   }
-  layout += `<button id="`+data.id+`-addTeam" class="btn btn-seco">+ add team (up to 10)</button></div><div id="policyAreas">`;
+  var qi = uiText().questionsInterface;
+  layout += `<button id="`+data.id+`-addTeam" class="btn btn-seco">+ `+qi.addTeam+`</button></div><div id="policyAreas">`;
   // add all of the content areas
   for (var t = 0; t < data.areas.length; t++){
     layout += `<div class="form-el type-checkbox">
@@ -23,9 +24,9 @@ function buildSubPolicies(data){
   // close the columns and add the summary
   layout += `</div></div>
   <details id="expectedOutput">
-    <summary>Your policy package:</summary>
-    <ul><li>Organizational Security Policy (full version)</li>
-    <li>Appendix (inc. tips, links and Everyday Practices document)</li>
+    <summary>`+qi.packageHeading+`</summary>
+    <ul><li>`+qi.packagePolicy+`</li>
+    <li>`+qi.packageAppendix+`</li>
     </ul></details>`;
 
   // return the complete page
@@ -42,14 +43,14 @@ function addTeam(e){
     // build another team element
     thingToAdd = `<div class="form-el type-radio">
           <input type="radio" id="`+lastQid+`-0`+allEls.length+`-answer" name="`+lastQid+`-el">
-          <label for="`+lastQid+`-0`+allEls.length+`-answer" contenteditable="true" class="btn-edit">New team</label>
+          <label for="`+lastQid+`-0`+allEls.length+`-answer" contenteditable="true" class="btn-edit">`+uiText().questionsInterface.teamName+`</label>
         </div>`;
     // then add it to the screen
     e.target.insertAdjacentHTML('beforebegin', thingToAdd);
     // add this team to teamContent
     teamContent.push({
       "tId" : lastQid+`-0`+allEls.length+`-answer`,
-      "name": "New team",
+      "name": uiText().questionsInterface.teamName,
       "areas": [],
       "output": ""
     });
@@ -77,7 +78,8 @@ function addTeam(e){
 // TODO change the data references to something based on what can be grabbed from the e values
 function updateTeams(e){
   // use teamContent to store the pairs as array of objects
-  var areaTitles = ["device", "communications", "accounts", "travel", "environmental", "network"];
+  var qi = uiText().questionsInterface;
+  var areaTitles = qi.areaTitle;
 
   // if user clicked a team and its now checked
   if ((e.target.type === "radio") && (e.target.checked)){
@@ -124,27 +126,9 @@ function updateTeams(e){
         teamContent[tc].name = thisTeam.labels[0].textContent;
         // update the stored values if needed
         teamContent[tc].areas = areaRefs;
-        teamContent[tc].output = teamContent[tc].name +" policy (inc. ";
-
-        // concatenate the area titles
-        for (var at=0; at<teamContent[tc].areas.length; at++){
-
-          // if there's just one area
-          if (teamContent[tc].areas.length === 1){
-            // just add the area name and a space
-            teamContent[tc].output += areaTitles[teamContent[tc].areas[at]] + " ";
-          }
-          else if ((at === teamContent[tc].areas.length-1) && (at > 0)){
-            // if its the last area title being added, then include appropriate ending
-            teamContent[tc].output += "and " + areaTitles[teamContent[tc].areas[at]];
-          }
-          else {
-            // otherwise just separate the areas with a comma
-            teamContent[tc].output += areaTitles[teamContent[tc].areas[at]] + ", ";
-          }
-        }
-
-        teamContent[tc].output += " security)";
+        // e.g. "Finance policy (inc. device, accounts and network security)"
+        var names = teamContent[tc].areas.map(function(n){ return areaTitles[n]; });
+        teamContent[tc].output = teamContent[tc].name + " " + qi.packagePolicySuffix + joinList(names) + qi.endList;
         // update the summary text
         updateSummary(teamContent[tc]);
         // then break the loop

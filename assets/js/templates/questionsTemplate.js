@@ -1,4 +1,5 @@
 templates.questionsTemplate = function(data, params){
+  var qi = uiText().questionsInterface;
   // if there's a snapshot url then build the currentState array
   if (params){
     // get the answer groups
@@ -55,12 +56,12 @@ templates.questionsTemplate = function(data, params){
           panel += '<div><span class="fas fa-search"></span><p>| ';
           for (var s = 0; s < question.tips[3].more.length; s++){
             more = encodeURIComponent(question.tips[3].more[s]);
-            panel += '<a href="https://duckduckgo.com/?q='+more+'" target="_blank" title="Research '+question.tips[3].more[s]+' on DuckDuckGo">'+question.tips[3].more[s]+'</a> | ';
+            panel += '<a href="https://duckduckgo.com/?q='+more+'" target="_blank" title="'+qi.infoLink.replace('[[suggested-search-term]]', question.tips[3].more[s])+'">'+question.tips[3].more[s]+'</a> | ';
           }
           panel += '</p></div>';
         }
         // add the question
-        content += '<details class="question-panel"><summary title="Click or press Space (while focused) to view more information"><h2>' + question.q + '</h2></summary>';
+        content += '<details class="question-panel"><summary title="'+qi.infoTooltip+'"><h2>' + question.q + '</h2></summary>';
         // if the panel content exists add it
         content += panel !== "" ? panel+'</details>' : '<br />';
 
@@ -80,9 +81,9 @@ templates.questionsTemplate = function(data, params){
            if (question.answers[j].type !== 'textarea') {
              thisLabel = '<label for="' +question.id+ "-"+ j+ '-answer"';
              if (question.answers[j].type === 'radio'){
-               thisLabel += question.answers[j].editable ? ' class="btn-edit" contenteditable="true" title="Click or press S to select this editable option, or arrow keys to choose another">' : ' title="Click or press S to select this option">';
+               thisLabel += question.answers[j].editable ? ' class="btn-edit" contenteditable="true" title="'+qi.editableTooltip+qi.editableTooltipArrows+'">' : ' title="'+qi.selectTooltip+'">';
              } else {
-               thisLabel += question.answers[j].editable ? ' class="btn-edit" contenteditable="true" title="Click or press S to select this editable option">' : ' title="Click or press S to select this option">';
+               thisLabel += question.answers[j].editable ? ' class="btn-edit" contenteditable="true" title="'+qi.editableTooltip+'">' : ' title="'+qi.selectTooltip+'">';
              }
              thisLabel += question.answers[j].answerText+ '</label>';
            }
@@ -133,7 +134,7 @@ templates.questionsTemplate = function(data, params){
       // no closing div, just closing form
       content += question.isQ ? '</div></form>' : '</form>';
   }
-  pause = '<div><button title="Click to get a snapshot link you can use to finish this process later. Using this link will pre-select your current answers. Note that no text answers are included in the snapshot" id="snapshotPolicy" disabled class="btn btn-tert" title="Click or press U to get a URL for returning to this process later">Get snapshot</button><div id="snapshotGroup" class="hidden"><div><input id="snapshotLink" type="text" readonly value="No snapshot available"><i title="Click to copy this snapshot link" id="copyBtn" class="fas fa-copy"></i></div><p>Need to pause this process? Use your snapshot link to pre-select your answers on your return. Note that no text entries are included in this snapshot, and this link is not stored.</p></div></div>';
-  content += '<div class="btn-wrap wrap-r">'+pause+'<div><button disabled id="previewPolicy" class="previewButton btn btn-seco" title="Click or press P to view your policy preview">Preview</button><button id="submitAnswers" onclick="handleSubmit()" class="nextButton btn btn-prim" title="Click or press Enter to go to the next question">Got it!</button></div></div></div>';
+  pause = '<div><button title="'+qi.snapshotButtonTooltip+'" id="snapshotPolicy" disabled class="btn btn-tert">'+qi.snapshotLabel+'</button><div id="snapshotGroup" class="hidden"><div><input id="snapshotLink" type="text" readonly value="'+qi.noSnapshot+'"><i title="'+qi.copySnapshot+'" id="copyBtn" class="fas fa-copy"></i></div><p>'+qi.snapshotDescr+'</p></div></div>';
+  content += '<div class="btn-wrap wrap-r">'+pause+'<div><button disabled id="previewPolicy" class="previewButton btn btn-seco" title="'+qi.previewTooltip+'">'+qi.previewLabel+'</button><button id="submitAnswers" onclick="handleSubmit()" class="nextButton btn btn-prim" title="'+qi.nextTooltip+'">'+qi.nextStart+'</button></div></div></div>';
   return content;
 };

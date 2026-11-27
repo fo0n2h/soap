@@ -6,7 +6,7 @@ var section0 = [
     "steps":[
       {
         "title":"Plan",
-        "text":"The first set of questions is all about understanding your organization's unique context.  The following five sections present common security incidents and then ask questions that explore preventative tactics and inform your policy's content. Each section ends with an opportunity for you to specify any incident response actions you would wish staff to take in the given scenario."
+        "text":"The first set of questions is all about understanding your organization's unique context. The following six sections each cover one area of security - communications, accounts, devices, travel, environment and network - and ask questions that inform your policy's content. Each section ends with an opportunity for you to specify any incident response actions you would wish staff to take."
       },
       {
         "title":"Build",

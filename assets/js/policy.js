@@ -155,80 +155,63 @@ function compileDoc(p,a){
     prevQ = qRef;
   }
 
-  doc.plain = 'Organizational Security Policy\n\nCreated '+dateStamp()+'\n\n'+contextP.join('\n');
-  doc.markdown = '# Organizational Security Policy \n#### Created '+dateStamp()+'\n\n'+contextP.join('\n');
-  doc.html = '<!DOCTYPE html><html><head><title>Organizational Security Policy '+dateStamp()+'</title></head><body><h1>Organizational Security Policy</h1><h4>Created '+dateStamp()+'</h4><p>'+contextP.join('</p><p>')+'</p>';
+  var pp = uiText().policyPage;
+  var cats = pp.docCategories;
+  var appCats = pp.appendexCategories;
+  // policy areas in display order, same indexes as the team policy areas
+  var areaContent = [deviceP, commsP, acctsP, travelP, envP, networkP];
 
-  if (deviceP.length > 0){
-    doc.plain += '\n\nDevice Security\n' + deviceP.join('\n');
-    doc.markdown += '\n\n### Device Security \n' + deviceP.join('\n');
-    doc.html += '<h3>Device Security</h3><p>' + deviceP.join('</p><p>')+'</p>';
-  }
-  if (commsP.length > 0){
-    doc.plain += '\n\nCommunications Security\n' + commsP.join('\n');
-    doc.markdown += '\n\n### Communications Security \n' + commsP.join('\n');
-    doc.html += '<h3>Communications Security</h3><p>' + commsP.join('</p><p>')+'</p>';
-  }
-  if (acctsP.length > 0){
-    doc.plain += '\n\nAccounts Security\n' + acctsP.join('\n');
-    doc.markdown += '\n\n### Accounts Security \n' + acctsP.join('\n');
-    doc.html += '<h3>Accounts Security</h3><p>' + acctsP.join('</p><p>')+'</p>';
-  }
-  if (travelP.length > 0){
-    doc.plain += '\n\nTravel Security\n' + travelP.join('\n');
-    doc.markdown += '\n\n### Travel Security \n' + travelP.join('\n');
-    doc.html += '<h3>Travel Security</h3><p>' + travelP.join('</p><p>')+'</p>';
-  }
-  if (envP.length > 0){
-    doc.plain += '\n\nEnvironmental Security\n' + envP.join('\n');
-    doc.markdown += '\n\n### Environmental Security \n' + envP.join('\n');
-    doc.html += '<h3>Environmental Security</h3><p>' + envP.join('</p><p>')+'</p>';
-  }
-  if (networkP.length > 0){
-    doc.plain += '\n\nNetwork Security\n' + networkP.join('\n');
-    doc.markdown += '\n\n### Network Security \n' + networkP.join('\n');
-    doc.html += '<h3>Network Security</h3><p>' + networkP.join('</p><p>')+'</p>';
+  doc.plain = pp.docHeading+'\n\n'+pp.docSubHead+' '+dateStamp()+'\n\n'+contextP.join('\n');
+  doc.markdown = '# '+pp.docHeading+' \n#### '+pp.docSubHead+' '+dateStamp()+'\n\n'+contextP.join('\n');
+  doc.html = '<!DOCTYPE html><html lang="'+soapLang+'"><head><meta charset="utf-8"><title>'+pp.docHeading+' '+dateStamp()+'</title></head><body><h1>'+pp.docHeading+'</h1><h4>'+pp.docSubHead+' '+dateStamp()+'</h4><p>'+contextP.join('</p><p>')+'</p>';
+
+  for (var ar = 0; ar < areaContent.length; ar++){
+    if (areaContent[ar].length > 0){
+      doc.plain += '\n\n'+cats[ar]+'\n' + areaContent[ar].join('\n');
+      doc.markdown += '\n\n### '+cats[ar]+' \n' + areaContent[ar].join('\n');
+      doc.html += '<h3>'+cats[ar]+'</h3><p>' + areaContent[ar].join('</p><p>')+'</p>';
+    }
   }
   if (incResP.length > 0){
-    doc.plain += '\n\nWhat to do if...\n' + incResP.join('\n\n');
-    doc.markdown += '\n\n### What to do if...\n' + incResP.join('\n\n');
-    doc.html += '<h3>What to do if...</h3><p>' + incResP.join('</p><p>')+'</p>';
+    doc.plain += '\n\n'+cats[6]+'\n' + incResP.join('\n\n');
+    doc.markdown += '\n\n### '+cats[6]+'\n' + incResP.join('\n\n');
+    doc.html += '<h3>'+cats[6]+'</h3><p>' + incResP.join('</p><p>')+'</p>';
   }
 
   // if appendix is requested, join the policy, appendix and routines arrays together, and add the team-specific policies
   if (a) {
-    doc.plain += '\n\nAppendix\n';
-    doc.markdown += '\n\n## Appendix\n';
-    doc.html += '<h2>Appendix</h2>';
+    doc.plain += '\n\n'+pp.appendixHeading+'\n';
+    doc.markdown += '\n\n## '+pp.appendixHeading+'\n';
+    doc.html += '<h2>'+pp.appendixHeading+'</h2>';
     if (appContent.general.length > 0){
-      doc.plain += '\n\nGeneral Advice\n- ' + appContent.general.join('\n- ');
-      doc.markdown += '\n\n### General Advice \n\n* ' + appContent.general.join('\n* ');
-      doc.html += '<h3>General Advice</h3><ul><li>' + appContent.general.join('</li><li>')+'</li></ul>';
+      doc.plain += '\n\n'+appCats[0]+'\n- ' + appContent.general.join('\n- ');
+      doc.markdown += '\n\n### '+appCats[0]+' \n\n* ' + appContent.general.join('\n* ');
+      doc.html += '<h3>'+appCats[0]+'</h3><ul><li>' + appContent.general.join('</li><li>')+'</li></ul>';
     }
     if (appContent.review.length > 0){
-      doc.plain += '\n\nReview Checklist\n- ' + appContent.review.join('\n- ');
-      doc.markdown += '\n\n### Review Checklist \n\n- [ ] ' + appContent.review.join('\n- [ ] ');
-      doc.html += '<h3>Review Checklist</h3><ol><li>' + appContent.review.join('</li><li>')+'</li></ol>';
+      doc.plain += '\n\n'+appCats[1]+'\n- ' + appContent.review.join('\n- ');
+      doc.markdown += '\n\n### '+appCats[1]+' \n\n- [ ] ' + appContent.review.join('\n- [ ] ');
+      doc.html += '<h3>'+appCats[1]+'</h3><ol><li>' + appContent.review.join('</li><li>')+'</li></ol>';
     }
     if (appContent.tips.length > 0){
-      doc.plain += '\n\nImplementation Tips\n- ' + appContent.tips.join('\n- ');
-      doc.markdown += '\n\n### Implementation Tips \n\n* ' + appContent.tips.join('\n* ');
-      doc.html += '<h3>Implementation Tips</h3><ul><li>' + appContent.tips.join('</li><li>')+'</li></ul>';
+      doc.plain += '\n\n'+appCats[2]+'\n- ' + appContent.tips.join('\n- ');
+      doc.markdown += '\n\n### '+appCats[2]+' \n\n* ' + appContent.tips.join('\n* ');
+      doc.html += '<h3>'+appCats[2]+'</h3><ul><li>' + appContent.tips.join('</li><li>')+'</li></ul>';
     }
     if (appContent.links.length > 0){
-      doc.plain += '\n\nUseful Links \n- ' + appContent.links.join('\n- ');
-      doc.markdown += '\n\n### Useful Links \n\n* ' + appContent.links.join('\n* ');
-      doc.html += '<h3>Useful Links</h3><ul><li>' + appContent.links.join('</li><li>')+'</li></ul>';
+      doc.plain += '\n\n'+appCats[3]+' \n- ' + appContent.links.join('\n- ');
+      doc.markdown += '\n\n### '+appCats[3]+' \n\n* ' + appContent.links.join('\n* ');
+      doc.html += '<h3>'+appCats[3]+'</h3><ul><li>' + appContent.links.join('</li><li>')+'</li></ul>';
     }
     if (routineDoc.length > 0){
-      doc.plain += '\n\nEveryday practices \n+ ' + routineDoc.join('\n+ ');
-      doc.markdown += '\n\n## Everyday practices \n\n* ' + routineDoc.join('\n* ');
-      doc.html += '<h2>Everyday practices</h2><ul><li>' + routineDoc.join('</li><li>')+'</li></ul>';
+      doc.plain += '\n\n'+appCats[4]+' \n+ ' + routineDoc.join('\n+ ');
+      doc.markdown += '\n\n## '+appCats[4]+' \n\n* ' + routineDoc.join('\n* ');
+      doc.html += '<h2>'+appCats[4]+'</h2><ul><li>' + routineDoc.join('</li><li>')+'</li></ul>';
     }
   }
-  doc.plain += '\n\nPlease note: it is recommended that this policy undergoes a legal review prior to being implemented in your organization. \n\nBuilt with SOAP v.'+soapv;
-  doc.markdown += '\n\n#### *Please note: it is recommended that this policy undergoes a legal review prior to being implemented in your organization.* \n\n##### Built with SOAP v.'+soapv;
-  doc.html += '<h4>Please note: it is recommended that this policy undergoes a legal review prior to being implemented in your organization.</h4><h5>Built with SOAP v. '+soapv+'</h5></body></html>';
+  doc.plain += '\n\n'+pp.legalNote+' \n\n'+pp.builtWith+soapv;
+  doc.markdown += '\n\n#### *'+pp.legalNote+'* \n\n##### '+pp.builtWith+soapv;
+  doc.html += '<h4>'+pp.legalNote+'</h4><h5>'+pp.builtWith+' '+soapv+'</h5></body></html>';
 
   var teamPolicies = [];
   // for each of the teams in teamContent
@@ -240,55 +223,26 @@ function compileDoc(p,a){
       areas = teamContent[t].areas;
 
       // add the contextP
-      pText = '\n\n'+teamContent[t].name + '\n\nOrganizational Security Policy\n\nCreated '+dateStamp()+'\n\n'+contextP.join('\n');
-      mText = '\n\n# '+teamContent[t].name + '\n## Organizational Security Policy \n#### Created '+dateStamp()+'\n\n'+contextP.join('\n');
-      hText = '<!DOCTYPE html><html><head><title>Organizational Security Policy '+dateStamp()+'</title></head><body><h1>'+teamContent[t].name+'</h1><h2>Organizational Security Policy</h2><h4>Created '+dateStamp()+'</h4><p>'+contextP.join('</p><p>')+'</p>';
+      pText = '\n\n'+teamContent[t].name + '\n\n'+pp.docHeading+'\n\n'+pp.docSubHead+' '+dateStamp()+'\n\n'+contextP.join('\n');
+      mText = '\n\n# '+teamContent[t].name + '\n## '+pp.docHeading+' \n#### '+pp.docSubHead+' '+dateStamp()+'\n\n'+contextP.join('\n');
+      hText = '<h1>'+teamContent[t].name+'</h1><h2>'+pp.docHeading+'</h2><h4>'+pp.docSubHead+' '+dateStamp()+'</h4><p>'+contextP.join('</p><p>')+'</p>';
 
-      // for each of the optional areas
-      for (var a = 0; a< areas.length; a++){
-        // add the area title
-        // add the corresponding policy text in each format
-        switch (areas[a]) {
-          case 0:
-            pText += '\n\nDevice Security\n' + deviceP.join('\n');
-            mText += '\n\n### Device Security \n' + deviceP.join('\n');
-            hText += '<h3>Device Security</h3><p>' + deviceP.join('</p><p>')+'</p>';
-            break;
-          case 1:
-            pText += '\n\nCommunications Security\n' + commsP.join('\n');
-            mText += '\n\n### Communications Security \n' + commsP.join('\n');
-            hText += '<h3>Communications Security</h3><p>' + commsP.join('</p><p>')+'</p>';
-            break;
-          case 2:
-            pText += '\n\nAccounts Security\n' + acctsP.join('\n');
-            mText += '\n\n### Accounts Security \n' + acctsP.join('\n');
-            hText += '<h3>Accounts Security</h3><p>' + acctsP.join('</p><p>')+'</p>';
-            break;
-          case 3:
-            pText += '\n\nTravel Security\n' + travelP.join('\n');
-            mText += '\n\n### Travel Security \n' + travelP.join('\n');
-            hText += '<h3>Travel Security</h3><p>' + travelP.join('</p><p>')+'</p>';
-            break;
-          case 4:
-            pText += '\n\nEnvironmental Security\n' + envP.join('\n');
-            mText += '\n\n### Environmental Security \n' + envP.join('\n');
-            hText += '<h3>Environmental Security</h3><p>' + envP.join('</p><p>')+'</p>';
-            break;
-          case 5:
-            pText += '\n\nNetwork Security\n' + networkP.join('\n');
-            mText += '\n\n### Network Security \n' + networkP.join('\n');
-            hText += '<h3>Network Security</h3><p>' + networkP.join('</p><p>')+'</p>';
-            break;
-          default:
-          console.log(areas[a]);
+      // for each of the optional areas, add the area title and the corresponding policy text in each format
+      for (var ta = 0; ta < areas.length; ta++){
+        var ai = areas[ta];
+        if (ai >= 0 && ai < areaContent.length){
+          pText += '\n\n'+cats[ai]+'\n' + areaContent[ai].join('\n');
+          mText += '\n\n### '+cats[ai]+' \n' + areaContent[ai].join('\n');
+          hText += '<h3>'+cats[ai]+'</h3><p>' + areaContent[ai].join('</p><p>')+'</p>';
+        } else {
+          console.log(ai);
         }
-
       }
       // then add any other default content
       if (incResP.length > 0){
-        pText += '\n\nWhat to do if...\n' + incResP.join('\n\n');
-        mText += '\n\n### What to do if...\n' + incResP.join('\n\n');
-        hText += '<h3>What to do if...</h3><p>' + incResP.join('</p><p>')+'</p>';
+        pText += '\n\n'+cats[6]+'\n' + incResP.join('\n\n');
+        mText += '\n\n### '+cats[6]+'\n' + incResP.join('\n\n');
+        hText += '<h3>'+cats[6]+'</h3><p>' + incResP.join('</p><p>')+'</p>';
       }
       // and push the team policies to the array
       teamPolicies.push({
@@ -316,20 +270,12 @@ function replaceStr(string) {
   var editedStr = string;
   // for each of the stored keys
   for (var key in dict){
-    // if it's a list of things and the last item does not start with an " and "
-    if ((Array.isArray(dict[key])) && (!dict[key][dict[key].length-1].startsWith(" and "))){
-      last = dict[key][dict[key].length-1];
-      // add "and" plus a full stop to the last item
-      dict[key][dict[key].length-1] = "and " + last;
-      // prepend each item in the array with a space
-      for (var i = 0; i < dict[key].length; i++){
-        dict[key][i] = " " + dict[key][i];
-      }
-    }
+    // lists of answers become "a, b and c" in the current language (dict itself is left untouched)
+    var value = Array.isArray(dict[key]) ? joinList(dict[key]) : dict[key];
     var regexKey = key.replace('[', '\\[').replace(']', '\\]');
     var regex = new RegExp(regexKey, 'gi');
     // check if that key exists in the string and replace it with value from dict
-    editedStr = editedStr.replace(regex, dict[key]);
+    editedStr = editedStr.replace(regex, function(){ return value; });
   }
   // if string contains items that start [date+
   if (editedStr.match(/\[date\+[\.\d]+\]/g)){
@@ -349,7 +295,7 @@ function replaceStr(string) {
 
       future = start.getDate();
       var options = {month:'long'};
-      future += ' ' + new Intl.DateTimeFormat('en-UK', options).format(start);
+      future += ' ' + new Intl.DateTimeFormat(soapLocale, options).format(start);
       future += ' ' + start.getFullYear();
 
       // update the edited string
@@ -365,7 +311,7 @@ function dateStamp(){
   // start creating the date stamp
   var fullDate = today.getDate();
   var options = {month:'long'};
-  fullDate += ' ' + new Intl.DateTimeFormat('en-UK', options).format(today);
+  fullDate += ' ' + new Intl.DateTimeFormat(soapLocale, options).format(today);
   fullDate += ' ' + today.getFullYear();
   return fullDate; // is there a way to return date + 3 months (no day)?
 }

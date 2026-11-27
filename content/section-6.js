@@ -2,8 +2,8 @@ var section6 = [
   {
     "isQuestion": false,
     "id":"q43",
-    "title": "Scenario six",
-    "paragraph":["Your organization receives a stern letter from your internet service provider explaining that illegal downloading violates their terms of service and warning of consequences for continued violation. It soon emerges that the organization’s WiFi network is reachable in the cafe below the office, and an opponent to your work has been sitting in there using your network to torrent films.", "Intrusions involving the network can range in their spread and impact, and there are several ways you can limit both, whether at browser, device or network level. Browser-based intrusions can involve websites themselves, but they can also expose confidential browsing information to any attacker who gains control of the computer.", "This section will also cover preparedness for viruses, suspicious network activity, and other aspects of device and network level attacks."]
+    "title": "Network security",
+    "paragraph":["These questions cover how your organization protects its office network and staff devices from network-based attacks."]
   },
   {
     "isQuestion": true,
@@ -327,7 +327,7 @@ var section6 = [
         "answerText":"Firewall",
         "storeAs":"",
         "excludes":[],
-        "policyEntry":"A firewall will be set up on your device to manage the incoming and outgoing connections and prevent malicious data from being transferred. If you find that this interferes with your ability to carry out work activities then you should inform [contactname].",
+        "policyEntry":"A firewall will be set up on your device to manage the incoming and outgoing connections and prevent malicious data from being transferred. If you find that this interferes with your ability to carry out work activities then you should inform [security-contact-name].",
         "routineEntry":"",
         "appendixEntry":[
           {

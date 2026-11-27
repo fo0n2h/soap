@@ -187,7 +187,7 @@ function handleSubmit() {
       // go to next question
       id = isExcludedQ(id);
       // TODO change to Skip when skip/next is working
-      document.getElementById('submitAnswers').innerText = "Next";
+      document.getElementById('submitAnswers').innerText = uiText().questionsInterface.nextLabel;
       nextQuestion();
       window.scrollTo(0,0);
   }
@@ -238,7 +238,7 @@ function nextQuestion(){
       var policyContainer = templates.policyTemplate();
       utils.render('page', policyContainer);
     } else {
-      if (window.confirm("Oh no! It seems you haven't answered enough questions to build a policy. Start again?")) {
+      if (window.confirm(uiText().questionsInterface.insufficientAlert)) {
         location.reload(false);
       } else {
         window.location.href = "/";

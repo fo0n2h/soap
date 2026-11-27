@@ -2,8 +2,8 @@ var section3 = [
   {
     "isQuestion": false,
     "id":"q21",
-    "title": "Scenario three",
-    "paragraph":["A staff member was arrested while attending a protest and their phone was confiscated by the police. While the phone is out of your colleague's sight, data from the phone, SIM and SD card could all be copied and searched. This means that contacts on the SIM card, photos on the SD card and any logged in apps on the phone may have been accessed and could be potentially used to justify warrants for escalated surveillance in the future.", "Replacing the SIM, phone and SD card, rotating credentials and watching for suspicious activity can be time-consuming remedies to the situation, and so defining how to secure devices is an important and useful tool against such incidents.", "A lost or compromised device can be remotely wiped with a device management tool, and backup maintenance can ensure it's easy to get back up and running with a new or reset device. This section will also cover the prevention of unauthorised device and backup access."]
+    "title": "Device security",
+    "paragraph":["These questions cover how staff protect their devices and how your organization backs up its data."]
   },
   {
     "isQuestion": true,

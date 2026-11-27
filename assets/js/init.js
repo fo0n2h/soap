@@ -45,6 +45,64 @@ let policyText = [];
 let appendixText = [];
 let output;
 
+// language handling: available content files are content/{lang}-content.json
+const soapLangs = ['en', 'fr'];
+
+function getLang(){
+  var stored = null;
+  try { stored = localStorage.getItem('soap-lang'); } catch (e) {}
+  if (soapLangs.indexOf(stored) !== -1) { return stored; }
+  var nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
+  return soapLangs.indexOf(nav) !== -1 ? nav : 'en';
+}
+
+const soapLang = getLang();
+const soapLocale = soapLang === 'fr' ? 'fr-FR' : 'en-GB';
+
+function setLang(lang){
+  try { localStorage.setItem('soap-lang', lang); } catch (e) {}
+  window.location.href = '/';
+}
+
+// shortcuts to the interface texts stored in the content file
+function uiText(){ return textStore.ros[0]; }
+
+// "a, b and c" in the current language
+function joinList(arr){
+  if (arr.length < 2) { return arr.join(''); }
+  return arr.slice(0, -1).join(', ') + ' ' + uiText().questionsInterface.concatenateList + ' ' + arr[arr.length - 1];
+}
+
+// fill the static parts of index.html (elements with data-i18n / data-i18n-title / data-i18n-alt)
+function applyStaticText(){
+  var index = uiText().index;
+  var lookup = function(path){
+    return path.split('.').reduce(function(o, k){ return o ? o[k] : undefined; }, index);
+  };
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var v = lookup(el.getAttribute('data-i18n'));
+    if (v !== undefined) { el.innerHTML = v; }
+  });
+  document.querySelectorAll('[data-i18n-title]').forEach(function(el){
+    var v = lookup(el.getAttribute('data-i18n-title'));
+    if (v !== undefined) { el.title = v; }
+  });
+  document.querySelectorAll('[data-i18n-alt]').forEach(function(el){
+    var v = lookup(el.getAttribute('data-i18n-alt'));
+    if (v !== undefined) { el.alt = v; }
+  });
+  document.documentElement.lang = soapLang;
+  document.title = index.meta.pageTitle;
+  // language switch shows the other language
+  var other = soapLang === 'fr' ? 'en' : 'fr';
+  var sw = document.getElementById('langSwitch');
+  if (sw) {
+    sw.textContent = other.toUpperCase();
+    sw.title = index.nav.langTitle;
+    sw.onclick = function(e){ e.preventDefault(); setLang(other); };
+  }
+}
+
 async function loadContentFromJSON(lang) {
     const response = await fetch(`${thisEnv}/content/${lang}-content.json`);
     const json = await response.json();
@@ -56,7 +114,8 @@ async function loadContentFromJSON(lang) {
 window.onload = function(){
 //  document.querySelector('#no-js').remove();
     
-    loadContentFromJSON('en').then(()=>{
+    loadContentFromJSON(soapLang).then(()=>{
+        applyStaticText();
 //        buildMobileMenu(sections);        
         window.addEventListener(
               "hashchange",
